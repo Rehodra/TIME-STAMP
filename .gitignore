@@ -1,3 +1,28 @@
+# Dependencies
 node_modules/
+
+# Build output (Chrome unpacked extension bundle)
 dist/
-.env    
+
+# TypeScript & test caches
+*.tsbuildinfo
+coverage/
+.vitest/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
