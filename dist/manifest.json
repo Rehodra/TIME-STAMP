@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "LecturePulse — Offline AI Lecture Companion",
+  "version": "0.1.0",
+  "description": "Offline Ctrl+F & automatic checkpoints for technical lectures—built for English and Hinglish code-switched content.",
+  "permissions": [
+    "sidePanel",
+    "tabCapture",
+    "offscreen",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://meet.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open LecturePulse"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content-youtube.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content-meet.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "commands": {
+    "toggle-60s-rewind": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "Toggle Last 60 Seconds rewind card"
+    }
+  }
+}
